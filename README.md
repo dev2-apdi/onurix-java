@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/onurixlatam/onurix-java/actions/workflows/ci.yml/badge.svg)](https://github.com/onurixlatam/onurix-java/actions/workflows/ci.yml)
 
-[![Java](https://img.shields.io/badge/Java-11+-orange?style=flat&logo=openjdk&logoColor=white)](https://openjdk.java.net/)
+[![Java](https://img.shields.io/badge/Java-15+-orange?style=flat&logo=openjdk&logoColor=white)](https://openjdk.java.net/)
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg?style=flat)](https://opensource.org/licenses/MIT)
 
@@ -35,8 +35,10 @@ Este repositorio contiene ejemplos de código en Java para interactuar con la **
 ## ⚙️ Prerrequisitos
 
 Antes de empezar, asegúrate de tener instalado lo siguiente:
-- **Java Development Kit (JDK) 11 o superior**
-- **Maven** o **Gradle** (para gestionar las dependencias y construir el proyecto)
+- **Java Development Kit (JDK) 15 o superior.** Recomendamos una versión LTS: **JDK 17 o 21**.
+  - El ejemplo `WhatsApp/SendWhatsAppWithoutTemplate.java` usa *text blocks* (`"""`), disponibles desde Java 15. El resto de los ejemplos también funciona con JDK 11.
+
+Los ejemplos solo usan la biblioteca estándar de Java (`java.net.http`), así que **no necesitas Maven, Gradle ni dependencias externas**.
 
 ## 📂 Estructura del Repositorio
 
@@ -47,13 +49,14 @@ A continuación, se detalla cada endpoint de ejemplo y el método HTTP que utili
 ### Calls
 | Archivo            | Método | Descripción                                                             |
 | :----------------- | :----- | :---------------------------------------------------------------------- |
-| `SendCall.java`    | `POST` | Genera una llamada con un mensaje de voz.                               |
+| `SendCALL.java`    | `POST` | Genera una llamada con un mensaje de voz.                               |
 | `SendCALL2FA.java` | `POST` | Genera y entrega un código de verificación 2FA a través de una llamada. |
 
 ### General
 | Archivo                    | Método | Descripción                                                   |
 | :------------------------- | :----- | :------------------------------------------------------------ |
 | `Balance.java`             | `GET`  | Consulta el saldo de créditos de la cuenta.                   |
+| `MyIp.java`                | `GET`  | Consulta la IP pública desde la que se hacen las peticiones.  |
 | `Security.java`            | `POST` | Bloquea un número de teléfono para no recibir comunicaciones. |
 | `VerificationCode2FA.java` | `POST` | Realiza la verificación de un código 2FA.                     |
 | `VerificationMessage.java` | `GET`  | Verifica el estado de un envío de SMS o llamada.              |
@@ -64,9 +67,10 @@ A continuación, se detalla cada endpoint de ejemplo y el método HTTP que utili
 | `AssociateContactToGroup.java`    | `POST` | Asocia un contacto a un grupo.           |
 | `ContactCreate.java`              | `POST` | Crea un nuevo contacto.                  |
 | `ContactDelete.java`              | `POST` | Elimina un contacto.                     |
+| `ContactList.java`                | `GET`  | Lista todos los contactos de la cuenta.  |
 | `ContactGroupList.java`           | `GET`  | Lista los contactos de un grupo.         |
 | `ContactUpdate.java`              | `POST` | Actualiza la información de un contacto. |
-| `DissasociateContactToGroup.java` | `POST` | Desasocia un contacto de un grupo.       |
+| `DisassociateContactToGroup.java` | `POST` | Desasocia un contacto de un grupo.       |
 | `GroupCreate.java`                | `POST` | Crea un nuevo grupo de contactos.        |
 | `GroupDelete.java`                | `POST` | Elimina un grupo de contactos.           |
 | `GroupList.java`                  | `GET`  | Lista todos los grupos de la cuenta.     |
@@ -87,34 +91,27 @@ A continuación, se detalla cada endpoint de ejemplo y el método HTTP que utili
 ### WhatsApp
 | Archivo                    | Método        | Descripción                                                     |
 | :------------------------- | :------------ | :-------------------------------------------------------------- |
-| `SendWhatsApp2FA.java`     | `POST (JSON)` | Envía un mensaje de WhatsApp con un código de verificación 2FA. | :-------------------------------------------------------------- |
+| `SendWhatsApp2FA.java`     | `POST (JSON)` | Envía un mensaje de WhatsApp con un código de verificación 2FA. |
 | `WhatsAppGeneralSend.java` | `POST (JSON)` | Envía un mensaje de WhatsApp usando una plantilla.                          |
 | `SendWhatsAppWithoutTemplate.java` | `POST (JSON)` | Envía un mensaje de WhatsApp sin usar una plantilla.                        |
 
 ## 📖 Uso
 
-1.  **Clona el repositorio y configura las dependencias (Maven/Gradle):**
-    Este proyecto puede usar cualquier cliente HTTP en Java (ej. OkHttp, Apache HttpClient).
+1.  **Clona el repositorio:**
     ```bash
     git clone https://github.com/onurixlatam/onurix-java.git
     cd onurix-java
-    # Si usas Maven:
-    # mvn clean install
-    # Si usas Gradle:
-    # gradle build
     ```
 
 2.  **Navega al archivo** del endpoint que deseas utilizar (ej. `SMS/SendSMS.java`).
 
 3.  **Edita el archivo** y reemplaza los valores de los placeholders con tus datos reales.
 
-4.  **Compila y ejecuta el script** desde tu IDE o terminal (ej. con Maven):
+4.  **Ejecuta el ejemplo** directamente con `java`, sin compilar antes:
     ```bash
-    # Para compilar
-    mvn compile
-    # Para ejecutar (ejemplo, ajusta según tu estructura de proyecto y clase principal)
-    mvn exec:java -Dexec.mainClass="SMS.SendSMS"
+    java SMS/SendSMS.java
     ```
+    También puedes copiar la clase a tu proyecto (Maven, Gradle o tu IDE) y ejecutarla desde ahí.
 
 5.  **Verifica la respuesta** que se imprimirá en la consola.
 
