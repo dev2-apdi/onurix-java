@@ -5,7 +5,7 @@ import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 import java.net.http.HttpResponse.BodyHandlers;
 
-public class GroupList {
+public class ContactList {
     public static void main(String[] args) throws IOException, InterruptedException {
 		// TODO Auto-generated method stub
 		var httpClient = HttpClient.newHttpClient();

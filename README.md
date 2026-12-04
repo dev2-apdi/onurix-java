@@ -1,5 +1,7 @@
 # Ejemplos de Cliente API de Onurix en Java
 
+[![CI](https://github.com/onurixlatam/onurix-java/actions/workflows/ci.yml/badge.svg)](https://github.com/onurixlatam/onurix-java/actions/workflows/ci.yml)
+
 [![Java](https://img.shields.io/badge/Java-11+-orange?style=flat&logo=openjdk&logoColor=white)](https://openjdk.java.net/)
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg?style=flat)](https://opensource.org/licenses/MIT)

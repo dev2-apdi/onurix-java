@@ -8,7 +8,7 @@ import java.nio.charset.StandardCharsets;
 import java.util.Map;
 import java.util.Map.Entry;
 
-public class DesassociateContactToGroup {
+public class DisassociateContactToGroup {
         public static void main(String[] args) throws IOException, InterruptedException{
      
         HttpClient httpClient = HttpClient.newHttpClient();
