@@ -30,7 +30,7 @@ public class SendSMS2FA {
 				.build();
 		
 		var response = httpClient.send(request, HttpResponse.BodyHandlers.ofString());
-        //System.out.println(response.body());
+        System.out.println(response.body());
 
 	}
 

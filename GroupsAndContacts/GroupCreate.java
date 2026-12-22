@@ -23,7 +23,7 @@ public class GroupCreate {
                                 .header("Content-type","application/x-www-form-urlencoded")
                                 .build();
         HttpResponse response =httpClient.send(request, HttpResponse.BodyHandlers.ofString());
-        //System.out.println(response.body());
+        System.out.println(response.body());
     }
       public static HttpRequest.BodyPublisher ofFormData(Map<String, String> parameters) {
         var builder = new StringBuilder();
